@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetFlix</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2360A5FA'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Cpath d='M10 50V14h10l12 18 12-18h10v36H44V29L32 46 20 29v21z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="header-wrapper">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="netflix-m">M</span><span class="logo-text">ETFLIX</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Главная</a></li>
+          <li><a href="catalog.html" class="nav-link">Каталог</a></li>
+          <li><a href="watchlist.html" class="nav-link">Смотреть позже</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+            
+      <div class="header-actions">
+          <div class="search-box">
+          <input type="text" placeholder="Искать...">
+          <button type="button" class="search-btn" title="Найти">
+          <img src="search-interface-symbol.png" alt="Поиск" class="search-icon">
+          </button>
+        </div>
+          
+
+          
+          
+            <button type="button" class="btn-login" onclick="openAuthModal()">Войти</button>
+
+            <div id="auth-modal" class="auth-modal-backdrop" onclick="closeAuthOnBackdrop(event)">
+            <div class="auth-modal-card">
+              <button type="button" class="auth-close-btn" onclick="closeAuthModal()" title="Закрыть">✖</button>
+
+              <!-- ДВЕ ВКЛАДКИ СВЕРХУ -->
+              <div class="auth-tabs">
+                <button type="button" id="tab-login" class="auth-tab-btn active" onclick="switchAuthTab('login')">Вход</button>
+                <button type="button" id="tab-register" class="auth-tab-btn" onclick="switchAuthTab('register')">Регистрация</button>
+              </div>
+
+              <!-- 1. ФОРМА ВХОДА -->
+              <form id="form-login" class="auth-form">
+                <div class="form-group">
+                  <label for="login-email">Логин или Email</label>
+                  <input type="text" id="login-email" class="form-control" placeholder="Введите email" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="login-pass">Пароль</label>
+                  <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+                  <!-- Белый выделяемый текст строго под полем пароля -->
+                  <span class="auth-forgot-text" onclick="switchAuthTab('forgot')">Забыли пароль?</span>
+                </div>
+
+                <button type="submit" class="btn-login auth-submit-btn">Войти в аккаунт</button>
+              </form>
+
+              <!-- 2. ФОРМА РЕГИСТРАЦИИ -->
+              <form id="form-register" class="auth-form" style="display: none;">
+                <div class="form-group">
+                  <label for="reg-name">Имя пользователя</label>
+                  <input type="text" id="reg-name" class="form-control" placeholder="Например: CinemaFan" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-email">Email</label>
+                  <input type="email" id="reg-email" class="form-control" placeholder="example@mail.ru" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-pass">Пароль</label>
+                  <input type="password" id="reg-pass" class="form-control" placeholder="Придумайте пароль" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="reg-pass-confirm">Повторите пароль</label>
+                  <input type="password" id="reg-pass-confirm" class="form-control" placeholder="Повторите пароль" required>
+                </div>
+
+                <button type="submit" class="btn-login auth-submit-btn">Зарегистрироваться</button>
+              </form>
+
+              <!-- 3. ФОРМА ВОССТАНОВЛЕНИЯ ПАРОЛЯ -->
+              <form id="form-forgot" class="auth-form" style="display: none;">
+                <p class="auth-helper-text">
+                  Укажите email от аккаунта — мы отправим ссылку для сброса пароля.
+                </p>
+
+                <div class="form-group">
+                  <label for="forgot-email">Ваш Email</label>
+                  <input type="email" id="forgot-email" class="form-control" placeholder="example@mail.ru" required>
+                </div>
+
+                <button type="submit" class="btn-login auth-submit-btn">Отправить ссылку</button>
+
+                <span class="auth-back-text" onclick="switchAuthTab('login')">← Вернуться ко входу</span>
+              </form>
+
+            </div>
+          </div>
+
+            <!-- Скрипт управления окном и вкладками -->
+            <script>
+              function openAuthModal() {
+                document.getElementById('auth-modal').classList.add('open');
+              }
+
+              function closeAuthModal() {
+                document.getElementById('auth-modal').classList.remove('open');
+              }
+
+              function closeAuthOnBackdrop(event) {
+                if (event.target.id === 'auth-modal') {
+                  closeAuthModal();
+                }
+              }
+
+              function switchAuthTab(mode) {
+              const loginForm = document.getElementById('form-login');
+              const regForm = document.getElementById('form-register');
+              const forgotForm = document.getElementById('form-forgot');
+              const tabLogin = document.getElementById('tab-login');
+              const tabReg = document.getElementById('tab-register');
+
+              loginForm.style.display = 'none';
+              regForm.style.display = 'none';
+              forgotForm.style.display = 'none';
+              tabLogin.classList.remove('active');
+              tabReg.classList.remove('active');
+
+              if (mode === 'login') {
+                loginForm.style.display = 'flex';
+                tabLogin.classList.add('active');
+              } else if (mode === 'register') {
+                regForm.style.display = 'flex';
+                tabReg.classList.add('active');
+              } else if (mode === 'forgot') {
+                forgotForm.style.display = 'flex';
+              }
+            }
+            </script>
+                </div>
+  </header>
+    
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="main-content">
+    <div class="container">
+      <div class="content-block">
+
+        <div class="section-header">
+          <h1 class="section-title">Сейчас смотрят на MetFlix</h1>
+          <div class="tabs-list">
+            <button type="button" class="tab-btn active">Фильмы</button>
+            <button type="button" class="tab-btn">Сериалы</button>
+            <button type="button" class="tab-btn">Мультфильмы</button>
+            <button type="button" class="tab-btn">Аниме</button>
+            <button type="button" class="tab-btn">Дорамы</button>
+          </div>
+        </div>
+
+        <!-- СЛАЙДЕР -->
+        <div class="slider-container">
+          <button type="button" class="slider-arrow left" aria-label="Назад">‹</button>
+          
+          <div class="slider-movies-track">
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfvqv-thvae8Xk7lCnRmRQUChOVF7mU34JbdTisQa8pcyv-yH6gTqEh0Q&s=10" alt="Человек-паук: Новый день">
+              <div class="movie-card-overlay">
+                <h3>Человек-паук: Новый день</h3>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10809116/3fd06fd1-3942-451a-8ec7-e52d8e88ed3d/600x900" alt="Обитель зла">
+              <div class="movie-card-overlay">
+                <h3>Обитель зла</h3>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY8Xx5WSg0ZWbR35xuO6BNkmmJfDbqj-QsfymGl9Fm5g&s=10" alt="Сердце зверя">
+              <div class="movie-card-overlay">
+                <h3>Сердце зверя</h3>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBwJAwa2xDLvOU2uL3dUOcP4_V6nyLxEJ7CYOMMin6iQ&s=10" alt="Уличный боец">
+              <div class="movie-card-overlay">
+                <h3>Уличный боец</h3>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmMCCoPNSDmESZ4Jf7yG6yqTO2dnKaN84YHfjayHL6ew&s=10" alt="Вышка 2">
+              <div class="movie-card-overlay">
+                <h3>Вышка 2</h3>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10703959/96eaee51-391a-4178-baf2-3599902bc42d/600x900" alt="Диггер">
+              <div class="movie-card-overlay">
+                <h3>Диггер</h3>
+              </div>
+            </a>
+          </div>
+
+          <button type="button" class="slider-arrow right" aria-label="Вперед">›</button>
+        </div>
+
+        <nav class="sub-nav-buttons" aria-label="Быстрые разделы">
+          <a href="catalog.html" class="sub-btn">
+          <img src="brand.png" alt="ТОП" class="sub-btn-icon-blue"> ТОП</a>
+          <a href="catalog.html" class="sub-btn">
+          <img src="clapperboard.png" alt="Подборки" class="sub-btn-icon-blue"> Подборки</a>
+          <a href="catalog.html" class="sub-btn">
+          <img src="clock.png" alt="Недавние" class="sub-btn-icon-blue"> Недавние </a>
+        </nav>
+
+        <!-- СЕКЦИЯ 1: ЗАРУБЕЖНЫЕ -->
+        <section class="category-section">
+          <div class="category-nav-bar">
+            <a href="catalog.html" class="category-badge-btn">Зарубежные фильмы и сериалы</a>
+            <button type="button" class="category-filter-btn active">Последние</button>
+            <button type="button" class="category-filter-btn">Популярные</button>
+            <button type="button" class="category-filter-btn">По рейтингу</button>
+          </div>
+
+          <div class="movies-grid" style="grid-template-columns: repeat(6, 1fr);">
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10812607/31fba7b0-ed5d-4711-9841-c05426a6160c/600x900" alt="Опасное место">
+              <div class="movie-card-overlay">
+                <h3>Опасное место</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://avatars.mds.yandex.net/get-kinopoisk-image/1898899/ae50aa45-c157-45c3-a81e-1a158f4de813/600x900" alt="Хормейстер">
+              <div class="movie-card-overlay">
+                <h3>Хормейстер</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2025</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKbYGX0ilHbun7lS0yj5onjR9ScmDwVoyLoOzMoWJpPA&s=10" alt="Игра в соблазнение">
+              <div class="movie-card-overlay">
+                <h3>Игра в соблазнение</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2025</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJziTDYPjCM_tLy5VkCkXnYjCvhrFU5Kv7uR2Y23UiOQ&s=10" alt="Истинное образование">
+              <div class="movie-card-overlay">
+                <h3>Истинное образование</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                  <div class="movie-ratings-row">
+                    <span class="rating-kp">КР 8.6</span>
+                    <span class="rating-imdb">IMDb 8.4</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10768063/c6c9d912-ba47-4414-a605-81c29b85abf9/600x900" alt="Кит: Во тьме глубин">
+              <div class="movie-card-overlay">
+                <h3>Кит: Во тьме глубин</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6PEZ2AJAO5jOuzvYTUqX2Om8oiSg6_lVi4Ul-ER14KEUtYOHdShdXDqNM&s=10" alt="Свайпнуть">
+              <div class="movie-card-overlay">
+                <h3>Свайпнуть</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2025</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ97NtWnLKguiFqMcY19RUoLrHuArN5RIiBnhDW_7ARHQ&s=10" alt="Эддингтон">
+              <div class="movie-card-overlay">
+                <h3>Эддингтон</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2025</span>
+                  <div class="movie-ratings-row">
+                    <span class="rating-kp">КР 6.3</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK4Yqm9AtJyDHo5bCQIV4hl7bkLawgSIW1G2njzc3zgiuNC92IEI-khgM&s=10" alt="Растопи мое сердце в Рождество">
+              <div class="movie-card-overlay">
+                <h3>Растопи мое сердце в Рождество</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                  <div class="movie-ratings-row">
+                    <span class="rating-imdb">IMDb 6.1</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAxVYtSL8LZTbelKkpDaFrPP8CvtBlRsgNJbpNF6x9RGbTQ_zXckX_BP43&s=10" alt="Старуха с ножом">
+              <div class="movie-card-overlay">
+                <h3>Старуха с ножом</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2025</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrx1X-6ScDUL1zOqDF9_FoJ9ii1lPLfjCslfTltPwQkPUNBSzQTIf54rc&s=10" alt="Закулисье реальности">
+              <div class="movie-card-overlay">
+                <h3>Закулисье реальности</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                  <div class="movie-ratings-row">
+                    <span class="rating-kp">КР 6.9</span>
+                    <span class="rating-imdb">IMDb 6.8</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScZePm8nygUGZ-woPzuHT3SbYJgZnLaLEwpXlcGQrDyIfkljV4vIlQvUA&s=10" alt="Глубина">
+              <div class="movie-card-overlay">
+                <h3>Глубина</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2025</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/10703959/2066edaa-e602-46bd-8844-71c81e053e91/220x330" alt="Гангстерлэнд">
+              <div class="movie-card-overlay">
+                <h3>Гангстерлэнд</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2025</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- СЕКЦИЯ 2: РУССКИЕ -->
+        <section class="category-section">
+          <div class="category-nav-bar">
+            <a href="catalog.html" class="category-badge-btn">Русские фильмы и сериалы›</a>
+            <button type="button" class="category-filter-btn active">Последние</button>
+            <button type="button" class="category-filter-btn">Популярные</button>
+            <button type="button" class="category-filter-btn">По рейтингу</button>
+          </div>
+
+          <div class="movies-grid" style="grid-template-columns: repeat(6, 1fr);">
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_C0vQqa4lHPYXozmkgf9vWR9CBWizU1quIE92VtuazliJnVTp8uoIuzOB&s=10" alt="Дед Фомич">
+              <div class="movie-card-overlay">
+                <h3>Дед Фомич</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                  <div class="movie-ratings-row">
+                    <span class="rating-kp">КР 7.2</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://avatars.mds.yandex.net/get-kinopoisk-image/10835644/9322f054-8fd7-4e47-816c-6005b9ab9949/600x900" alt="Тайна адмирала Ушакова">
+              <div class="movie-card-overlay">
+                <h3>Тайна адмирала Ушакова</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2024</span>
+                  <div class="movie-ratings-row">
+                    <span class="rating-kp">КР 7.5</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/6201401/0bc2263f-a4db-467f-b3ab-2e3a3d7fa6b5/600x900" alt="Бумер: Фильм второй">
+              <div class="movie-card-overlay">
+                <h3>Бумер: Фильм второй</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2006</span>
+                  <div class="movie-ratings-row">
+                    <span class="rating-kp">КР 6.0</span>
+                    <span class="rating-imdb">IMDb 6.0</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBpbaVviJLeeH-upIMoOtxkjl9GDsSE4_2uCeISfMppS0XexRLrXl_LnQ&s=10" alt="Универ: 15 лет спустя">
+              <div class="movie-card-overlay">
+                <h3>Универ: 15 лет спустя</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCyrp4ceCepicVOUjnwFkJXfrt54uejOP-Jz90jak5tG_dAlNMCUlqKhFO&s=10" alt="Трудно быть богом">
+              <div class="movie-card-overlay">
+                <h3>Трудно быть богом</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="moviecard.html" class="movie-card">
+              <img src="https://tnt-online.ru/storage/media/192220/conversions/ic1HkON5ve59xhmeJFgPpHYRvt0IeZvdYbc20o0I-optimized_orig.jpg" alt="Вор в загоне">
+              <div class="movie-card-overlay">
+                <h3>Вор в загоне</h3>
+                <div class="movie-meta-info">
+                  <span class="movie-year">2026</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>  
+
+
+
+        
+        
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 MetFlix.</p>
+    </div>
+  </footer>
+  
+  <script src="scriptz.js"></script>
+</body>
+</html>

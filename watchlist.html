@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смотреть позже</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2360A5FA'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Cpath d='M10 50V14h10l12 18 12-18h10v36H44V29L32 46 20 29v21z' fill='url(%23g)'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style id="anti-flicker">main .content-block { visibility: hidden; }</style>
+</head>
+<body>
+    <header class="header-wrapper">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="netflix-m">M</span><span class="logo-text">ETFLIX</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Навигация">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="catalog.html" class="nav-link">Каталог</a></li>
+                    <li><a href="watchlist.html" class="nav-link active">Смотреть позже</a></li>
+                    <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Искать...">
+                    <button type="button" class="search-btn" title="Найти">
+                        <img src="search-interface-symbol.png" alt="Поиск" class="search-icon">
+                    </button>
+                </div>
+                
+                <button type="button" class="btn-login" onclick="openAuthModal()">Войти</button>
+
+                <div id="auth-modal" class="auth-modal-backdrop" onclick="closeAuthOnBackdrop(event)">
+                    <div class="auth-modal-card">
+                        <button type="button" class="auth-close-btn" onclick="closeAuthModal()" title="Закрыть">✖</button>
+
+                        <div class="auth-tabs">
+                            <button type="button" id="tab-login" class="auth-tab-btn active" onclick="switchAuthTab('login')">Вход</button>
+                            <button type="button" id="tab-register" class="auth-tab-btn" onclick="switchAuthTab('register')">Регистрация</button>
+                        </div>
+
+                        <form id="form-login" class="auth-form">
+                            <div class="form-group">
+                                <label for="login-email">Логин или Email</label>
+                                <input type="text" id="login-email" class="form-control" placeholder="Введите email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="login-pass">Пароль</label>
+                                <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+                                <span class="auth-forgot-text" onclick="switchAuthTab('forgot')">Забыли пароль?</span>
+                            </div>
+
+                            <button type="submit" class="btn-login auth-submit-btn">Войти в аккаунт</button>
+                        </form>
+
+                        <form id="form-register" class="auth-form" style="display: none;">
+                            <div class="form-group">
+                                <label for="reg-name">Имя пользователя</label>
+                                <input type="text" id="reg-name" class="form-control" placeholder="Например: CinemaFan" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg-email">Email</label>
+                                <input type="email" id="reg-email" class="form-control" placeholder="example@mail.ru" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg-pass">Пароль</label>
+                                <input type="password" id="reg-pass" class="form-control" placeholder="Придумайте пароль" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg-pass-confirm">Повторите пароль</label>
+                                <input type="password" id="reg-pass-confirm" class="form-control" placeholder="Повторите пароль" required>
+                            </div>
+
+                            <button type="submit" class="btn-login auth-submit-btn">Зарегистрироваться</button>
+                        </form>
+
+                        <form id="form-forgot" class="auth-form" style="display: none;">
+                            <p class="auth-helper-text">
+                                Укажите email от аккаунта — мы отправим ссылку для сброса пароля.
+                            </p>
+
+                            <div class="form-group">
+                                <label for="forgot-email">Ваш Email</label>
+                                <input type="email" id="forgot-email" class="form-control" placeholder="example@mail.ru" required>
+                            </div>
+
+                            <button type="submit" class="btn-login auth-submit-btn">Отправить ссылку</button>
+
+                            <span class="auth-back-text" onclick="switchAuthTab('login')">← Вернуться ко входу</span>
+                        </form>
+                    </div>
+                </div>
+
+                <script>
+                    function openAuthModal() {
+                        document.getElementById('auth-modal').classList.add('open');
+                    }
+
+                    function closeAuthModal() {
+                        document.getElementById('auth-modal').classList.remove('open');
+                    }
+
+                    function closeAuthOnBackdrop(event) {
+                        if (event.target.id === 'auth-modal') {
+                            closeAuthModal();
+                        }
+                    }
+
+                    function switchAuthTab(mode) {
+                        const loginForm = document.getElementById('form-login');
+                        const regForm = document.getElementById('form-register');
+                        const forgotForm = document.getElementById('form-forgot');
+                        const tabLogin = document.getElementById('tab-login');
+                        const tabReg = document.getElementById('tab-register');
+
+                        loginForm.style.display = 'none';
+                        regForm.style.display = 'none';
+                        forgotForm.style.display = 'none';
+                        tabLogin.classList.remove('active');
+                        tabReg.classList.remove('active');
+
+                        if (mode === 'login') {
+                            loginForm.style.display = 'flex';
+                            tabLogin.classList.add('active');
+                        } else if (mode === 'register') {
+                            regForm.style.display = 'flex';
+                            tabReg.classList.add('active');
+                        } else if (mode === 'forgot') {
+                            forgotForm.style.display = 'flex';
+                        }
+                    }
+                </script>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="content-block">
+                <h1 class="section-title">Список «Смотреть позже»</h1>
+                <p style="color: var(--lf-text-muted); margin-bottom: 24px;">
+                    Фильмы на потом.
+                </p>
+
+                <div class="movies-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                    <div class="movie-card" style="height: 300px;">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfvqv-thvae8Xk7lCnRmRQUChOVF7mU34JbdTisQa8pcyv-yH6gTqEh0Q&s=10" alt="Человек-паук">
+                        <div class="movie-card-overlay">
+                            <h3>Человек-паук</h3>
+                            <p style="font-size: 0.75rem; color: var(--lf-green); margin: 4px 0;">★ 8.5</p>
+                            <button type="button" class="tab-btn" style="width: 100%; margin-top: 6px;">Убрать</button>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" style="height: 300px;">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBwJAwa2xDLvOU2uL3dUOcP4_V6nyLxEJ7CYOMMin6iQ&s=10" alt="Уличный боец">
+                        <div class="movie-card-overlay">
+                            <h3>Уличный боец</h3>
+                            <p style="font-size: 0.75rem; color: var(--lf-green); margin: 4px 0;">★ 7.5</p>
+                            <button type="button" class="tab-btn" style="width: 100%; margin-top: 6px;">Убрать</button>
+                        </div>
+                    </div>
+
+                    <div class="movie-card" style="height: 300px;">
+                        <img src="https://avatars.mds.yandex.net/get-kinopoisk-image/10835644/245499ff-9622-4976-bd98-b4da27ed4817/600x900" alt="Девочка, которая видит это">
+                        <div class="movie-card-overlay">
+                            <h3>Девочка, которая видит это</h3>
+                            <p style="font-size: 0.75rem; color: var(--lf-green); margin: 4px 0;">★ 7.0</p>
+                            <button type="button" class="tab-btn" style="width: 100%; margin-top: 6px;">Убрать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container__footer">
+            <p>© 2026 MetFlix</p>
+        </div>
+    </footer>
+
+    <script src="scriptz.js"></script>
+</body>
+</html>
